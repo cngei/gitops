@@ -1,0 +1,30 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: avventure-tecniche-ingress
+  namespace: avventuretecniche
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`at27.cngei.it`)
+      services:
+        - kind: Service
+          name: avventure-tecniche
+          port: 3000
+  tls:
+    secretName: avventure-tecniche-tls
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: avventure-tecniche-cert
+  namespace: avventuretecniche
+spec:
+  secretName: avventure-tecniche-tls
+  dnsNames:
+    - at27.cngei.it
+  issuerRef:
+    name: le-cert-issuer
+    kind: ClusterIssuer

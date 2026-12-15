@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: avventure-tecniche
+  namespace: avventuretecniche
+spec:
+  type: ClusterIP
+  selector:
+    app: avventure-tecniche
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http

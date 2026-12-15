@@ -1,0 +1,10 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: pg-cluster-avventure-tecniche
+  namespace: db
+spec:
+  name: avventure_tecniche
+  owner: avventure_tecniche
+  cluster:
+    name: pg-cluster

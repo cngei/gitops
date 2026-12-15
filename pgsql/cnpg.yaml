@@ -128,6 +128,12 @@ spec:
         superuser: false
         passwordSecret:
           name: pg-cluster-bravely-credentials
+      - name: avventure_tecniche
+        ensure: present
+        login: true
+        superuser: false
+        passwordSecret:
+          name: pg-cluster-avventure-tecniche-credentials
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Database

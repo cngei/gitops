@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: avventure-config
+  namespace: avventuretecniche
+data:
+  DATABASE_URL: postgresql://avventure_tecniche@pg-cluster-rw.db.svc.cluster.local:5432/avventure_tecniche
+  ORIGIN: https://at27.cngei.it
+  KEYCLOAK_ISSUER: https://auth.cngei.it/auth/realms/cngei
+  KEYCLOAK_CLIENT_ID: avventure-tecniche
+  STORAGE_DRIVER: local
+  STORAGE_PATH: /data/uploads
+  QUESTION_EMAIL: "true"
+  DELIVERY_EMAIL: "true"
+  SMTP_URL: smtp://mail-relay.sc.svc.cluster.local:25
+  SMTP_FROM: "Avventure Tecniche <noreply@cngei.it>"
