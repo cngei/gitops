@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: sc
-          image: ghcr.io/cngei/sc:d77de19f1477e12801b71a95a2890c9a39736044
+          image: ghcr.io/cngei/sc:4f793091c55f9e50e96cf292d3ed82d525a2dec0
           ports:
             - containerPort: 8080
           livenessProbe:
