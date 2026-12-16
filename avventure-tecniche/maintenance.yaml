@@ -24,7 +24,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: maintenance
-              image: ghcr.io/cngei/avventure-tecniche-app:sha-ff895c028f31dcd0b54a4904dc219e8dcb04573d
+              image: ghcr.io/cngei/avventure-tecniche-app:sha-1ffdedac8c6a3a1d8ebbe5564a53dcaf878ccd9c
               imagePullPolicy: Always
               command: ["node", "scripts/maintenance.mjs"]
               securityContext:
