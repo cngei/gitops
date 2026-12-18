@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: migrate
-          image: ghcr.io/cngei/avventure-tecniche-app:sha-2e10b0fcd3c9992079937cc4d420f86061e87de1
+          image: ghcr.io/cngei/avventure-tecniche-app:sha-a0714ac850a566445ad825ebd9a01fe6c38c1ed6
           imagePullPolicy: Always
           command: ["node", "scripts/migrate.mjs"]
           securityContext:
@@ -47,7 +47,7 @@ spec:
                   key: password
       containers:
         - name: avventure-tecniche
-          image: ghcr.io/cngei/avventure-tecniche-app:sha-2e10b0fcd3c9992079937cc4d420f86061e87de1
+          image: ghcr.io/cngei/avventure-tecniche-app:sha-a0714ac850a566445ad825ebd9a01fe6c38c1ed6
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false
