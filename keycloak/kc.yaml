@@ -5,7 +5,7 @@ metadata:
   namespace: auth
 spec:
   instances: 3
-  image: ghcr.io/cngei/kc-theme:dfc824bfbbb2349cec9e5769e0951aefa9c83bae
+  image: ghcr.io/cngei/kc-theme:97cdb45d4e9e404f787e236e7300031b68bc6eff
   startOptimized: false
   db:
     vendor: postgres
