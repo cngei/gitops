@@ -15,7 +15,7 @@ spec:
     spec:
       initContainers:
         - name: migrate
-          image: ghcr.io/cngei/bravely:64177f8cef906fdae3e0f54e84abc735a80b635a
+          image: ghcr.io/cngei/bravely:5d202f706dc9a8363d6399903fb7e9950803943a
           command: ["npm", "run", "db:migrate"]
           env:
             - name: DATABASE_URL
@@ -27,7 +27,7 @@ spec:
                   key: password
       containers:
         - name: bravely
-          image: ghcr.io/cngei/bravely:64177f8cef906fdae3e0f54e84abc735a80b635a
+          image: ghcr.io/cngei/bravely:5d202f706dc9a8363d6399903fb7e9950803943a
           ports:
             - name: http
               containerPort: 3000
