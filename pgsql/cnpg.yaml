@@ -134,6 +134,12 @@ spec:
         superuser: false
         passwordSecret:
           name: pg-cluster-avventure-tecniche-credentials
+      - name: readonly
+        ensure: present
+        login: true
+        superuser: false
+        passwordSecret:
+          name: pg-cluster-readonly-credentials
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: Database
