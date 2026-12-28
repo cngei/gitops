@@ -1,5 +1,33 @@
 ---
 apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https-zulip
+  namespace: zulip
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: zulip-http-ingress
+  namespace: zulip
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`chat.cngei.it`)
+      middlewares:
+        - name: redirect-https-zulip
+      services:
+        - kind: Service
+          name: zulip-svc
+          port: 80
+---
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: zulip-ingress

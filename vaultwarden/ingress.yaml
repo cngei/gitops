@@ -1,4 +1,32 @@
 apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https-vaultwarden
+  namespace: vaultwarden
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: vaultwarden-http-ingress
+  namespace: vaultwarden
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`password.cngei.it`)
+      middlewares:
+        - name: redirect-https-vaultwarden
+      services:
+        - kind: Service
+          name: vaultwarden
+          port: 80
+---
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: vaultwarden-ingress

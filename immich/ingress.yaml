@@ -1,4 +1,32 @@
 apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https-immich
+  namespace: immich
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: immich-http-ingress
+  namespace: immich
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`foto.cngei.it`)
+      middlewares:
+        - name: redirect-https-immich
+      services:
+        - kind: Service
+          name: immich
+          port: 2283
+---
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: immich-ingress

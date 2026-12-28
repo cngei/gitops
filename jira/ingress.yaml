@@ -1,4 +1,32 @@
 apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https-jira
+  namespace: jira
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: jira-http-ingress
+  namespace: jira
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`jira.cngei.it`)
+      middlewares:
+        - name: redirect-https-jira
+      services:
+        - kind: Service
+          name: jira
+          port: 80
+---
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: jira-ingress

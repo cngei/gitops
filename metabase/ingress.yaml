@@ -1,5 +1,33 @@
 ---
 apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https-metabase
+  namespace: metabase
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: metabase-http-ingress
+  namespace: metabase
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`opendata.cngei.it`)
+      middlewares:
+        - name: redirect-https-metabase
+      services:
+        - kind: Service
+          name: metabase
+          port: 3000
+---
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: metabase-ingress

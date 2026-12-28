@@ -1,4 +1,32 @@
 apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https-avventure-tecniche
+  namespace: avventuretecniche
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: avventure-tecniche-http-ingress
+  namespace: avventuretecniche
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`at27.cngei.it`)
+      middlewares:
+        - name: redirect-https-avventure-tecniche
+      services:
+        - kind: Service
+          name: avventure-tecniche
+          port: 3000
+---
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: avventure-tecniche-ingress

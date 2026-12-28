@@ -1,4 +1,32 @@
 apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https-bravely
+  namespace: bravely
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: bravely-http-ingress
+  namespace: bravely
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`bravely.cngei.it`)
+      middlewares:
+        - name: redirect-https-bravely
+      services:
+        - kind: Service
+          name: bravely
+          port: 3000
+---
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: bravely-ingress
